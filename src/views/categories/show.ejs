@@ -1,0 +1,73 @@
+
+<%- include("../partials/header") %>
+
+<main class="container">
+    <section class="page-heading">
+        <div>
+            <a href="/categories" class="back-link">← Back to Categories</a>
+            <span class="eyebrow">CATEGORY DETAILS</span>
+            <h1><%= category.name %></h1>
+            <p>View information about this inventory category.</p>
+        </div>
+
+        <a href="/categories/<%= category.id %>/update" class="btn btn-primary">
+            Edit Category
+        </a>
+    </section>
+
+    <section class="details-grid">
+        <div class="detail-card">
+            <span class="detail-label">Category ID</span>
+            <strong>#<%= category.id %></strong>
+        </div>
+
+        <div class="detail-card">
+            <span class="detail-label">Total Products</span>
+            <strong><%= category.product_count %></strong>
+        </div>
+
+        <div class="detail-card">
+            <span class="detail-label">Expiry Requirement</span>
+            <strong><%= category.requires_expiry ? "Required" : "Not required" %></strong>
+        </div>
+
+        <div class="detail-card">
+            <span class="detail-label">Date Created</span>
+            <strong><%= new Date(category.created_at).toLocaleDateString() %></strong>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <h2>Description</h2>
+        <p class="description-text">
+            <%= category.description || "No description has been provided for this category." %>
+        </p>
+    </section>
+
+    <section class="danger-zone">
+        <div>
+            <h2>Delete Category</h2>
+            <p>
+                Deleting this category is permanent.
+                <% if (category.product_count > 0) { %>
+                    Its <%= category.product_count %> associated products will also be deleted if you confirm.
+                <% } %>
+            </p>
+        </div>
+
+        <form
+            action="/categories/<%= category.id %>/delete"
+            method="POST"
+            class="delete-form"
+            data-product-count="<%= category.product_count %>"
+        >
+            <input type="hidden" name="deleteProducts" value="false">
+
+            <button type="submit" class="btn btn-danger">
+                Delete Category
+            </button>
+        </form>
+    </section>
+</main>
+
+<%- include("../partials/footer") %>

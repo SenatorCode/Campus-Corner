@@ -1,0 +1,121 @@
+
+<%- include("../partials/header") %>
+
+<main class="container">
+    <section class="page-heading">
+        <div>
+            <span class="eyebrow">INVENTORY MANAGEMENT</span>
+            <h1>Categories</h1>
+            <p>Organise and manage your inventory categories.</p>
+        </div>
+
+        <a href="/categories/create" class="btn btn-primary">
+            + Create Category
+        </a>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">Total Categories</span>
+            <strong class="stat-value"><%= categories.length %></strong>
+        </div>
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <h2>All Categories</h2>
+            <span class="muted"><%= categories.length %> categories</span>
+        </div>
+
+        <% if (categories.length === 0) { %>
+            <div class="empty-state">
+                <h3>No categories yet</h3>
+                <p>Create your first category to start organising products.</p>
+                <a href="/categories/create" class="btn btn-primary">
+                    Create your first category
+                </a>
+            </div>
+        <% } else { %>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Products</th>
+                            <th>Expiry Required</th>
+                            <th>Date Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% categories.forEach(category => { %>
+                            <tr>
+                                <td>
+                                    <a
+                                        href="/categories/<%= category.id %>"
+                                        class="category-name"
+                                    >
+                                        <%= category.name %>
+                                    </a>
+                                    <p class="table-description">
+                                        <%= category.description || "No description" %>
+                                    </p>
+                                </td>
+
+                                <td>
+                                    <span class="count-badge">
+                                        <%= category.product_count %>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="status-badge <%= category.requires_expiry ? 'status-warning' : 'status-neutral' %>">
+                                        <%= category.requires_expiry ? "Required" : "Not required" %>
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <%= new Date(category.created_at).toLocaleDateString() %>
+                                </td>
+
+                                <td>
+                                    <div class="action-group">
+                                        <a
+                                            href="/categories/<%= category.id %>"
+                                            class="action-link"
+                                        >View</a>
+
+                                        <a
+                                            href="/categories/<%= category.id %>/update"
+                                            class="action-link"
+                                        >Edit</a>
+
+                                        <form
+                                            action="/categories/<%= category.id %>/delete"
+                                            method="POST"
+                                            class="delete-form"
+                                            data-product-count="<%= category.product_count %>"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="deleteProducts"
+                                                value="false"
+                                            >
+
+                                            <button type="submit" class="action-link danger-link">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+</main>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,76 @@
+
+<%- include("../partials/header") %>
+
+<main class="container form-container">
+    <a href="/categories/<%= category.id %>" class="back-link">
+        ← Back to Category
+    </a>
+
+    <section class="form-heading">
+        <span class="eyebrow">CATEGORY MANAGEMENT</span>
+        <h1>Update Category</h1>
+        <p>Modify the information for <%= category.name %>.</p>
+    </section>
+
+    <form
+        action="/categories/<%= category.id %>/update"
+        method="POST"
+        class="content-card form-card"
+    >
+
+        <% if (errors && errors.length > 0) { %>
+            <div class="error-box">
+                <% errors.forEach(error => { %>
+                    <p><%= error.msg %></p>
+                <% }) %>
+            </div>
+        <% } %>
+
+        <div class="form-group">
+            <label for="name">Category Name *</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="<%= oldInput.name ?? category.name %>"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                name="description"
+                rows="4"
+            ><%= oldInput.description ?? category.description ?? '' %></textarea>
+        </div>
+
+        <div class="checkbox-group">
+            <input
+                type="checkbox"
+                id="requires_expiry"
+                name="requires_expiry"
+                value="true"
+                <%= String(oldInput.requires_expiry ?? category.requires_expiry) === "true" ? "checked" : "" %>
+            >
+
+            <div>
+                <label for="requires_expiry">Requires expiry date</label>
+                <p>Products in this category must have an expiry date.</p>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="/categories/<%= category.id %>" class="btn btn-secondary">
+                Cancel
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Save Changes
+            </button>
+        </div>
+    </form>
+</main>
+
+<%- include("../partials/footer") %>

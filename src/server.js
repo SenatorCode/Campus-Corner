@@ -1,10 +1,15 @@
+require("dotenv").config();
+
 const express = require("express");
 const path = require("path");
+
+const indexRouter = require("./routes/indexRouter");
+const categoryRouter = require("./routes/categoryRouter");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Configure EJS
+// View engine configuration
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 
@@ -12,13 +17,12 @@ app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Serve static files
+// Static files
 app.use(express.static(path.join(__dirname, "public")));
 
-// Homepage route
-app.get("/", (req, res) => {
-  res.send("Welcome to Campus Corner Inventory Manager!");
-});
+// Routes
+app.use("/", indexRouter);
+app.use("/categories", categoryRouter);
 
 // Start server
 app.listen(PORT, () => {
