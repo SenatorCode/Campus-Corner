@@ -128,11 +128,53 @@ async function getProductDashboardStats() {
     return result.rows[0];
 }
 
+async function getLowStockProducts() {
+    const result = await pool.query(`
+        SELECT
+            products.id,
+            products.name,
+            products.sku,
+            products.quantity,
+            products.reorder_level,
+            categories.name AS category_name
+        FROM products
+        JOIN categories
+            ON products.category_id = categories.id
+        WHERE products.quantity > 0
+            AND products.quantity <= products.reorder_level
+        ORDER BY products.quantity ASC
+    `);
+
+    return result.rows;
+}
+
+async function getExpiringProducts() {
+    const result = await pool.query(`
+        SELECT
+            products.id,
+            products.name,
+            products.sku,
+            products.expiry_date,
+            products.quantity,
+            categories.name AS category_name
+        FROM products
+        JOIN categories
+            ON products.category_id = categories.id
+        WHERE products.expiry_date IS NOT NULL
+            AND products.expiry_date <= CURRENT_DATE + INTERVAL '30 days'
+        ORDER BY products.expiry_date ASC
+    `);
+
+    return result.rows;
+}
+
 module.exports = {
     getAllProducts,
     getProductById,
     createProduct,
     updateProduct,
     deleteProduct,
-    getProductDashboardStats
+    getProductDashboardStats,
+    getLowStockProducts,
+    getExpiringProducts
 };

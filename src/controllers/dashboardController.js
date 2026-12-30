@@ -5,6 +5,8 @@ async function getDashboard(req, res) {
     try {
         const productStats = await productModel.getProductDashboardStats();
         const categories = await categoryModel.getAllCategories();
+        const lowStockProducts = await productModel.getLowStockProducts();
+        const expiringProducts = await productModel.getExpiringProducts();
 
         const totalCategories = categories.length;
 
@@ -12,6 +14,8 @@ async function getDashboard(req, res) {
             title: "Dashboard | Campus Corner",
             productStats,
             totalCategories,
+            lowStockProducts,
+            expiringProducts,
         });
 
     } catch (error) {

@@ -104,6 +104,117 @@
         </div>
     </section>
 
+    <!-- Low Stock Products -->
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>Low Stock Products</h2>
+                <p>Products that need restocking.</p>
+            </div>
+            <a href="/products" class="action-link">View All</a>
+        </div>
+
+        <% if (lowStockProducts.length === 0) { %>
+            <div class="empty-state">
+                <p>All products have sufficient stock.</p>
+            </div>
+        <% } else { %>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Reorder Level</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% lowStockProducts.forEach(product => { %>
+                            <tr>
+                                <td><strong><%= product.name %></strong></td>
+                                <td><%= product.category_name %></td>
+                                <td><%= product.quantity %></td>
+                                <td><%= product.reorder_level %></td>
+                                <td>
+                                    <a href="/products/<%= product.id %>"
+                                    class="action-link">
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
+    <!-- Expiring Products -->
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>Expired & Upcoming Expiry</h2>
+                <p>Products expired or expiring within 30 days.</p>
+            </div>
+            <a href="/products" class="action-link">View All</a>
+        </div>
+
+        <% if (expiringProducts.length === 0) { %>
+            <div class="empty-state">
+                <p>No expired or soon-to-expire products.</p>
+            </div>
+        <% } else { %>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Expiry Date</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% expiringProducts.forEach(product => { %>
+                            <tr>
+                                <td>
+                                    <a href="/products/<%= product.id %>"
+                                    class="action-link">
+                                        <%= product.name %>
+                                    </a>
+                                </td>
+                                <td><%= product.category_name %></td>
+                                <td>
+                                    <%= new Date(product.expiry_date).toLocaleDateString("en-NG", {
+                                        day: "numeric",
+                                        month: "short",
+                                        year: "numeric",
+                                        timeZone: "UTC"
+                                    }) %>
+                                </td>
+                                <td><%= product.quantity %></td>
+                                <td>
+                                    <% if (new Date(product.expiry_date).toISOString().slice(0, 10) < new Date().toISOString().slice(0, 10)) { %>
+                                        <span class="status-badge status-neutral">
+                                            Expired
+                                        </span>
+                                    <% } else { %>
+                                        <span class="status-badge status-warning">
+                                            Expiring Soon
+                                        </span>
+                                    <% } %>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        <% } %>
+    </section>
+
 </main>
 
 <%- include("./partials/footer") %>
