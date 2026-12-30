@@ -1,0 +1,162 @@
+
+<%- include("../partials/header", { title }) %>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">INVENTORY MANAGEMENT / PRODUCT DETAILS</p>
+            <h1><%= product.name %></h1>
+            <p class="page-description">
+                View the complete information for this product.
+            </p>
+        </div>
+
+        <div class="heading-actions">
+            <a href="/products" class="btn btn-secondary">
+                Back to Products
+            </a>
+
+            <a href="/products/<%= product.id %>/update" class="btn btn-primary">
+                Edit Product
+            </a>
+        </div>
+    </section>
+
+    <section class="details-grid">
+
+        <div class="content-card product-overview">
+            <div class="section-heading">
+                <div>
+                    <h2>Product Information</h2>
+                    <p>General details about this product.</p>
+                </div>
+
+                <% if (Number(product.quantity) === 0) { %>
+                    <span class="status-badge status-neutral">Out of Stock</span>
+                <% } else if (Number(product.quantity) <= Number(product.reorder_level)) { %>
+                    <span class="status-badge status-warning">Low Stock</span>
+                <% } else { %>
+                    <span class="status-badge status-success">In Stock</span>
+                <% } %>
+            </div>
+
+            <div class="details-list">
+
+                <div class="detail-item">
+                    <span>Product Name</span>
+                    <strong><%= product.name %></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>SKU</span>
+                    <strong><%= product.sku %></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Category</span>
+                    <strong><%= product.category_name %></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Price</span>
+                    <strong>
+                        ₦<%= Number(product.price).toLocaleString("en-NG", {
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }) %>
+                    </strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Available Quantity</span>
+                    <strong><%= product.quantity %></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Reorder Level</span>
+                    <strong><%= product.reorder_level %></strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Expiry Date</span>
+                    <strong>
+                        <% if (product.expiry_date) { %>
+                            <%= new Date(product.expiry_date).toLocaleDateString("en-NG", {
+                                day: "numeric",
+                                month: "long",
+                                year: "numeric",
+                                timeZone: "UTC"
+                            }) %>
+                        <% } else { %>
+                            Not applicable
+                        <% } %>
+                    </strong>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="content-card description-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Description</h2>
+                    <p>Additional product information.</p>
+                </div>
+            </div>
+
+            <p class="product-description">
+                <%= product.description || "No description has been provided for this product." %>
+            </p>
+        </div>
+
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>Record Information</h2>
+                <p>When this product record was created and last updated.</p>
+            </div>
+        </div>
+
+        <div class="details-list">
+            <div class="detail-item">
+                <span>Date Created</span>
+                <strong>
+                    <%= new Date(product.created_at).toLocaleString("en-NG") %>
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Last Updated</span>
+                <strong>
+                    <%= new Date(product.updated_at).toLocaleString("en-NG") %>
+                </strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="delete-section">
+        <div>
+            <h3>Delete Product</h3>
+            <p>
+                Permanently remove this product from your inventory.
+                This action cannot be undone.
+            </p>
+        </div>
+
+        <form
+            action="/products/<%= product.id %>/delete"
+            method="POST"
+            onsubmit="return confirm('Are you sure you want to permanently delete this product?');"
+        >
+            <button type="submit" class="btn btn-danger">
+                Delete Product
+            </button>
+        </form>
+    </section>
+
+</main>
+
+<%- include("../partials/footer") %>

@@ -5,6 +5,7 @@ const path = require("path");
 
 const indexRouter = require("./routes/indexRouter");
 const categoryRouter = require("./routes/categoryRouter");
+const productRouter = require("./routes/productRouter");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -23,6 +24,7 @@ app.use(express.static(path.join(__dirname, "public")));
 // Routes
 app.use("/", indexRouter);
 app.use("/categories", categoryRouter);
+app.use("/products", productRouter);
 
 // Start server
 app.listen(PORT, () => {

@@ -1,0 +1,170 @@
+
+<%- include("../partials/header", { title }) %>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">INVENTORY MANAGEMENT / NEW PRODUCT</p>
+            <h1>Add Product</h1>
+            <p class="page-description">
+                Add a new product to your store inventory.
+            </p>
+        </div>
+
+        <a href="/products" class="btn btn-secondary">
+            Back to Products
+        </a>
+    </section>
+
+    <section class="content-card form-card">
+
+        <div class="section-heading">
+            <div>
+                <h2>Product Information</h2>
+                <p>Enter the details of the product you want to add.</p>
+            </div>
+        </div>
+
+        <% if (errors && errors.length > 0) { %>
+            <div class="alert alert-danger">
+                <strong>Please correct the following:</strong>
+
+                <ul>
+                    <% errors.forEach(error => { %>
+                        <li><%= error.msg %></li>
+                    <% }) %>
+                </ul>
+            </div>
+        <% } %>
+
+        <form action="/products/create" method="POST" class="product-form">
+
+            <div class="form-group">
+                <label for="name">Product Name <span>*</span></label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="<%= oldInput.name || '' %>"
+                    placeholder="e.g. Golden Penny Spaghetti"
+                    minlength="2"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                    maxlength="500"
+                    placeholder="Enter a brief description of the product..."
+                ><%= oldInput.description || '' %></textarea>
+                <small>Maximum 500 characters.</small>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="categoryId">Category <span>*</span></label>
+
+                    <select id="categoryId" name="categoryId" required>
+                        <option value="">Select a category</option>
+
+                        <% categories.forEach(category => { %>
+                            <option
+                                value="<%= category.id %>"
+                                data-requires-expiry="<%= category.requires_expiry %>"
+                                <%= String(oldInput.categoryId || '') === String(category.id) ? 'selected' : '' %>
+                            >
+                                <%= category.name %>
+                                <%= category.requires_expiry ? '(Expiry date required)' : '' %>
+                            </option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price (₦) <span>*</span></label>
+                    <input
+                        type="number"
+                        id="price"
+                        name="price"
+                        value="<%= oldInput.price || '' %>"
+                        placeholder="e.g. 1500"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="quantity">Initial Quantity <span>*</span></label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        value="<%= oldInput.quantity ?? 0 %>"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="reorderLevel">Reorder Level <span>*</span></label>
+                    <input
+                        type="number"
+                        id="reorderLevel"
+                        name="reorderLevel"
+                        value="<%= oldInput.reorderLevel ?? 0 %>"
+                        min="0"
+                        step="1"
+                        required
+                    >
+                    <small>Get a low-stock warning when quantity reaches this level.</small>
+                </div>
+
+            </div>
+
+            <div class="form-group" id="expiry-date-group" hidden>
+                <label for="expiryDate">
+                    Expiry Date <span>*</span>
+                </label>
+
+                <input
+                    type="date"
+                    id="expiryDate"
+                    name="expiryDate"
+                    value="<%= oldInput.expiryDate || '' %>"
+                >
+
+                <small>This category requires an expiry date.</small>
+            </div>
+
+            <div class="form-actions">
+                <a href="/products" class="btn btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Create Product
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script src="/js/products.js" defer></script>
+
+<%- include("../partials/footer") %>

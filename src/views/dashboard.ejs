@@ -1,14 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
-</head>
-<body>
-  <main>
-    <h1>Campus Corner Inventory Manager</h1>
-    <p>Welcome to your inventory dashboard.</p>
-  </main>
-</body>
-</html>
+
+<%- include("./partials/header", { title }) %>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">CAMPUS CORNER RETAIL LTD.</p>
+            <h1>Dashboard</h1>
+            <p class="page-description">
+                Here's an overview of your store inventory.
+            </p>
+        </div>
+
+        <a href="/products/create" class="btn btn-primary">
+            + Add Product
+        </a>
+    </section>
+
+    <!-- Inventory Statistics -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-box"></i>
+            </div>
+            <span class="stat-label">Total Products</span>
+            <h2><%= productStats.total_products %></h2>
+            <p>Registered products</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <span class="stat-label">Total Categories</span>
+            <h2><%= totalCategories %></h2>
+            <p>Product categories</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon warning-icon">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <span class="stat-label">Low Stock</span>
+            <h2><%= productStats.low_stock %></h2>
+            <p>Products needing restocking</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon danger-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <span class="stat-label">Out of Stock</span>
+            <h2><%= productStats.out_of_stock %></h2>
+            <p>Products with zero quantity</p>
+        </div>
+
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="content-card">
+        <div class="section-heading">
+            <div>
+                <h2>Quick Actions</h2>
+                <p>Frequently used inventory operations.</p>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+
+            <a href="/products" class="quick-action">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <div>
+                    <strong>Manage Products</strong>
+                    <small>View and manage your products</small>
+                </div>
+            </a>
+
+            <a href="/products/create" class="quick-action">
+                <i class="fa-solid fa-plus"></i>
+                <div>
+                    <strong>Add Product</strong>
+                    <small>Register a new product</small>
+                </div>
+            </a>
+
+            <a href="/categories" class="quick-action">
+                <i class="fa-solid fa-folder"></i>
+                <div>
+                    <strong>Manage Categories</strong>
+                    <small>Organise your product categories</small>
+                </div>
+            </a>
+
+            <a href="/categories/create" class="quick-action">
+                <i class="fa-solid fa-folder-plus"></i>
+                <div>
+                    <strong>Add Category</strong>
+                    <small>Create a new product category</small>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<%- include("./partials/footer") %>
